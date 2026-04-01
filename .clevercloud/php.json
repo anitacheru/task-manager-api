@@ -3,6 +3,6 @@
         "webroot": "/public"
     },
     "hooks": {
-        "post-build": "php artisan config:clear && php artisan migrate --force"
+        "post-build": "composer install --no-dev && php artisan config:clear && php artisan cache:clear && php artisan storage:link && php artisan migrate --force"
     }
 }
